@@ -1,0 +1,565 @@
+/* ============================================================
+ * Xenkai LP Pattern E — エンタープライズAI講師・コンサルタント育成
+ * デザインシステム: Xenkai公式（白背景 + ネイビーアクセント）
+ * ============================================================ */
+
+/* ── CSS カスタムプロパティ（Xenkaiデザイン仕様準拠） ── */
+:root {
+  /* 背景・テキスト */
+  --color-bg:            #FFFFFF;
+  --color-bg-alt:        #F5F6F8;
+  --color-text:          #292929;
+  --color-text-secondary:#6B7280;
+
+  /* アクセントカラー（控えめに使用。1セクション2〜3箇所まで） */
+  --color-navy:          #2D618F;  /* カテゴリ名・要点ラベル */
+  --color-gold:          #C59A3A;  /* 成果・価値・重要語 */
+  --color-wine:          #BC3154;  /* 注意・NG・リスク */
+  --color-link:          #4683F1;  /* URL・参照 */
+
+  /* CTA専用 */
+  --color-cta:           #2D618F;
+  --color-cta-hover:     #1E4A6E;
+  --color-cta-shadow:    rgba(45, 97, 143, 0.35);
+
+  /* フォント */
+  --font-main: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', sans-serif;
+
+  /* スペーシング */
+  --section-py:       100px;
+  --section-py-mobile: 60px;
+  --container-max:    960px;
+
+  /* タイポグラフィスケール */
+  --text-hero:   clamp(1.8rem, 5vw, 3rem);
+  --text-h2:     clamp(1.4rem, 3vw, 2rem);
+  --text-h3:     clamp(1.1rem, 2.5vw, 1.4rem);
+  --text-body:   1rem;
+  --text-small:  0.875rem;
+  --lh-heading:  1.4;
+  --lh-body:     1.9;
+}
+
+/* ── リセット＆ベース ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-main);
+  font-size: var(--text-body);
+  line-height: var(--lh-body);
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+a { color: var(--color-link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+img { max-width: 100%; height: auto; display: block; }
+
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ── ユーティリティ ── */
+.accent-navy     { color: var(--color-navy); }
+.accent-gold     { color: var(--color-gold); }
+.accent-wine     { color: var(--color-wine); }
+.text-bold       { font-weight: 700; }
+.text-center     { text-align: center; }
+
+/* ============================================================
+ * ヘッダー
+ * ============================================================ */
+.site-header {
+  position: sticky;
+  top: 0;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid #E5E7EB;
+  z-index: 100;
+  padding: 12px 0;
+}
+
+.site-header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.site-header__logo {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-text);
+  letter-spacing: 0.08em;
+}
+
+.site-header__logo span {
+  color: var(--color-navy);
+}
+
+/* ============================================================
+ * CTAボタン共通
+ * ============================================================ */
+.btn {
+  display: inline-block;
+  padding: 14px 36px;
+  border-radius: 6px;
+  font-family: var(--font-main);
+  font-weight: 700;
+  font-size: var(--text-body);
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  border: none;
+  text-align: center;
+}
+
+.btn--primary {
+  background: var(--color-cta);
+  color: #FFFFFF;
+  box-shadow: 0 4px 16px var(--color-cta-shadow);
+}
+.btn--primary:hover {
+  background: var(--color-cta-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px var(--color-cta-shadow);
+  text-decoration: none;
+}
+
+.btn--sm  { padding: 10px 24px; font-size: var(--text-small); }
+.btn--lg  { padding: 18px 48px; font-size: 1.05rem; }
+.btn--xl  { padding: 22px 56px; font-size: 1.125rem; letter-spacing: 0.04em; }
+
+.btn--block {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+/* ============================================================
+ * Hero セクション
+ * ============================================================ */
+.hero {
+  position: relative;
+  padding: 120px 24px 100px;
+  background: linear-gradient(145deg, #FFFFFF 40%, #EDF1F5 100%);
+  overflow: hidden;
+  text-align: center;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  right: -10%;
+  top: -10%;
+  width: 60%;
+  height: 120%;
+  background: url('assets/hero-bg.png') center/contain no-repeat;
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+.hero .container {
+  position: relative;
+  z-index: 1;
+}
+
+.hero__badge {
+  display: inline-block;
+  background: #FFF8E7;
+  color: var(--color-gold);
+  border: 1px solid rgba(197, 154, 58, 0.3);
+  padding: 6px 20px;
+  border-radius: 100px;
+  font-size: var(--text-small);
+  font-weight: 600;
+  margin-bottom: 28px;
+  animation: badge-pulse 2.5s ease-in-out infinite;
+}
+
+@keyframes badge-pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.7; }
+}
+
+.hero__headline {
+  font-size: var(--text-hero);
+  font-weight: 700;
+  line-height: var(--lh-heading);
+  color: var(--color-text);
+  margin-bottom: 24px;
+  letter-spacing: -0.02em;
+}
+
+.hero__subtext {
+  font-size: 1.05rem;
+  line-height: 1.85;
+  color: var(--color-text-secondary);
+  max-width: 680px;
+  margin: 0 auto 40px;
+}
+
+.hero__cta-wrap {
+  margin-top: 36px;
+}
+
+.hero__reassure {
+  margin-top: 12px;
+  font-size: var(--text-small);
+  color: var(--color-text-secondary);
+}
+
+/* ============================================================
+ * セクション共通
+ * ============================================================ */
+.section {
+  padding: var(--section-py) 0;
+}
+
+.section--alt {
+  background: var(--color-bg-alt);
+}
+
+.section__heading {
+  font-size: var(--text-h2);
+  font-weight: 700;
+  line-height: var(--lh-heading);
+  color: var(--color-text);
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.section__heading::after {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 3px;
+  background: var(--color-navy);
+  margin: 16px auto 0;
+  border-radius: 2px;
+}
+
+.section__body {
+  max-width: 760px;
+  margin: 0 auto;
+  font-size: var(--text-body);
+  line-height: var(--lh-body);
+}
+
+.section__body p + p {
+  margin-top: 1.5em;
+}
+
+/* ============================================================
+ * インフォグラフィック画像ブロック
+ * ============================================================ */
+.infographic-block {
+  max-width: 520px;
+  margin: 36px auto;
+  text-align: center;
+}
+
+.infographic-block--wide {
+  max-width: 720px;
+}
+
+.infographic-img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+  border: 1px solid #E5E7EB;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.infographic-img:hover {
+  transform: scale(1.02);
+  box-shadow: 0 8px 36px rgba(0, 0, 0, 0.1);
+}
+
+/* ============================================================
+ * Whyセクション（問題提起）
+ * ============================================================ */
+.why__emphasis {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-top: 1.5em;
+  padding-left: 16px;
+  border-left: 3px solid var(--color-navy);
+}
+
+.why__bridge {
+  margin-top: 2em;
+  padding: 24px 28px;
+  background: #F0F4F8;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+/* ============================================================
+ * Howセクション（3ステップ）
+ * ============================================================ */
+.steps {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  margin-top: 48px;
+}
+
+.step-card {
+  background: var(--color-bg);
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  padding: 32px 28px;
+  transition: box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+.step-card:hover {
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+  transform: translateY(-3px);
+}
+
+.step-card__number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--color-navy);
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 16px;
+}
+
+.step-card__title {
+  font-size: var(--text-h3);
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 12px;
+  line-height: var(--lh-heading);
+}
+
+.step-card__body {
+  color: var(--color-text-secondary);
+  line-height: var(--lh-body);
+}
+
+/* ============================================================
+ * Whatセクション（キラーオファー）
+ * ============================================================ */
+.what__scene {
+  font-size: 1.1rem;
+  line-height: 1.85;
+  margin-bottom: 40px;
+  text-align: center;
+  font-weight: 500;
+}
+
+.what__items {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+.what-item {
+  background: var(--color-bg-alt);
+  border-radius: 10px;
+  padding: 28px 24px;
+  border-left: 4px solid var(--color-gold);
+}
+
+.what-item__title {
+  font-size: var(--text-h3);
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 10px;
+}
+
+.what-item__body {
+  color: var(--color-text-secondary);
+  line-height: var(--lh-body);
+}
+
+/* キラーオファーカード */
+.killer-offer {
+  background: #1C2B3A;
+  color: #FFFFFF;
+  border-radius: 14px;
+  padding: 48px 36px;
+  margin-top: 48px;
+  position: relative;
+  overflow: hidden;
+}
+
+.killer-offer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--color-gold), var(--color-navy));
+}
+
+.killer-offer__label {
+  display: inline-block;
+  background: var(--color-gold);
+  color: #1C2B3A;
+  font-size: var(--text-small);
+  font-weight: 700;
+  padding: 4px 14px;
+  border-radius: 4px;
+  margin-bottom: 18px;
+  letter-spacing: 0.06em;
+}
+
+.killer-offer__title {
+  font-size: var(--text-h2);
+  font-weight: 700;
+  margin-bottom: 20px;
+  line-height: var(--lh-heading);
+}
+
+.killer-offer__body {
+  font-size: 1.05rem;
+  line-height: 1.85;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.killer-offer__body strong {
+  color: #FFFFFF;
+}
+
+/* ============================================================
+ * Why Us セクション
+ * ============================================================ */
+.whyus__answer {
+  font-size: 1.15rem;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 1.5em;
+  color: var(--color-navy);
+}
+
+/* ============================================================
+ * 最終CTAセクション
+ * ============================================================ */
+.cta-final {
+  padding: 100px 0;
+  background: linear-gradient(175deg, #1C2B3A 0%, #2D618F 100%);
+  color: #FFFFFF;
+  text-align: center;
+}
+
+.cta-final__headline {
+  font-size: var(--text-h2);
+  font-weight: 700;
+  line-height: var(--lh-heading);
+  margin-bottom: 24px;
+}
+
+.cta-final__sub {
+  font-size: 1.05rem;
+  line-height: 1.85;
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 640px;
+  margin: 0 auto 40px;
+}
+
+.cta-final .btn--primary {
+  background: #FFFFFF;
+  color: var(--color-navy);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+.cta-final .btn--primary:hover {
+  background: #F0F4F8;
+  color: var(--color-cta-hover);
+}
+
+.cta-final__reassure {
+  margin-top: 16px;
+  font-size: var(--text-small);
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.cta-final__closing {
+  margin-top: 40px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  letter-spacing: 0.02em;
+}
+
+/* ============================================================
+ * フッター
+ * ============================================================ */
+.site-footer {
+  background: #1A1A2E;
+  color: rgba(255, 255, 255, 0.5);
+  padding: 32px 0;
+  text-align: center;
+  font-size: var(--text-small);
+}
+
+.site-footer a {
+  color: rgba(255, 255, 255, 0.6);
+}
+.site-footer a:hover {
+  color: #FFFFFF;
+}
+
+/* ============================================================
+ * レスポンシブ
+ * ============================================================ */
+
+/* タブレット */
+@media (min-width: 768px) {
+  .steps {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .what__items {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* モバイル */
+@media (max-width: 767px) {
+  .hero {
+    padding: 80px 16px 64px;
+  }
+  .hero__headline {
+    font-size: clamp(1.5rem, 7vw, 2.2rem);
+  }
+  .hero__subtext {
+    font-size: 0.95rem;
+  }
+  .section {
+    padding: var(--section-py-mobile) 0;
+  }
+  .killer-offer {
+    padding: 36px 20px;
+  }
+  .cta-final {
+    padding: 64px 0;
+  }
+  .btn--xl {
+    padding: 18px 32px;
+    font-size: 1rem;
+  }
+  .container {
+    padding: 0 16px;
+  }
+}
