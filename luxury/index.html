@@ -1,0 +1,297 @@
+<!--
+aesthetic_dna: Ultra-luxury Japanese Editorial / "Aesop meets Apple"
+ui_paradigm: Narrative Scrollytelling / Asymmetrical Typographic Grid
+palette_choice: Deep Black (#0A0A0A), Parchment (#F2ECE4), Champagne Gold (#C9A96E), Muted Stone (#8C8C8C)
+-->
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE INSTRUCTOR | Premium AI Training</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Noto+Sans+JP:wght@100;300;400&family=Shippori+Mincho:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        black: { DEFAULT: '#0A0A0A', surface: '#121212' },
+                        gold: { DEFAULT: '#C9A96E', muted: 'rgba(201, 169, 110, 0.4)', hairline: 'rgba(201, 169, 110, 0.15)' },
+                        parchment: { DEFAULT: '#F2ECE4', muted: '#A3A3A3' }
+                    },
+                    fontFamily: {
+                        serif: ['"Shippori Mincho"', 'serif'],
+                        en_serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Noto Sans JP"', 'sans-serif'],
+                    },
+                    letterSpacing: { widest: '.2em', superwide: '.3em' }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #0A0A0A; color: #F2ECE4; -webkit-font-smoothing: antialiased; }
+        .ambient-grain { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; opacity: 0.03; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E"); }
+        .tategaki { writing-mode: vertical-rl; text-orientation: upright; }
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+        .line-reveal { width: 0; transition: width 1.5s cubic-bezier(0.22, 1, 0.36, 1); }
+        .line-reveal.active { width: 100%; }
+        .vertical-line-reveal { height: 0; transition: height 1.5s cubic-bezier(0.22, 1, 0.36, 1); }
+        .vertical-line-reveal.active { height: 100%; }
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #0A0A0A; }
+        ::-webkit-scrollbar-thumb { background: #2A2A2A; border-radius: 2px; }
+        ::-webkit-scrollbar-thumb:hover { background: #C9A96E; }
+        .magnetic-btn { position: relative; overflow: hidden; }
+        .magnetic-btn::before { content: ''; position: absolute; top: 50%; left: 50%; width: 0; height: 0; background: #C9A96E; border-radius: 50%; transform: translate(-50%, -50%); transition: width 0.6s ease, height 0.6s ease; z-index: -1; }
+        .magnetic-btn:hover::before { width: 300px; height: 300px; }
+        .magnetic-btn:hover { color: #0A0A0A; }
+        details > summary { list-style: none; }
+        details > summary::-webkit-details-marker { display: none; }
+    </style>
+</head>
+<body class="selection:bg-gold selection:text-black relative">
+    <div class="ambient-grain"></div>
+
+    <div class="hidden lg:flex fixed left-0 top-0 h-screen w-16 border-r border-gold-hairline flex-col items-center justify-between py-12 z-40 bg-black/50 backdrop-blur-sm">
+        <div class="tategaki font-en_serif text-xs tracking-[0.4em] text-parchment-muted opacity-50 uppercase">The Instructor Program</div>
+        <div class="h-32 w-[1px] bg-gold-hairline"></div>
+        <div class="font-en_serif text-xs text-gold rotate-180 tategaki opacity-80">VOL. 01 / TOKYO</div>
+    </div>
+
+    <nav class="fixed top-0 w-full z-40 mix-blend-difference px-6 lg:px-24 py-8 flex justify-between items-center pointer-events-none">
+        <div class="font-en_serif text-2xl tracking-superwide text-parchment uppercase pointer-events-auto">Xenkai</div>
+        <a href="#apply" class="pointer-events-auto group flex items-center gap-4 text-xs font-sans tracking-widest uppercase text-parchment hover:text-gold transition-colors duration-500">
+            <span class="opacity-0 group-hover:opacity-100 transition-opacity duration-500">Apply</span>
+            <div class="w-2 h-2 rounded-full border border-gold group-hover:bg-gold transition-all duration-500"></div>
+        </a>
+    </nav>
+
+    <section class="relative min-h-screen flex items-center justify-center px-6 lg:px-32 pt-20 overflow-hidden">
+        <div class="absolute inset-0 z-0 opacity-20">
+            <img src="https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?auto=format&fit=crop&q=80&w=2000" alt="" class="w-full h-full object-cover grayscale mix-blend-lighten" style="filter: contrast(1.2);">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/80 to-transparent"></div>
+        </div>
+        <div class="relative z-10 w-full max-w-6xl flex flex-col lg:flex-row justify-between items-end pb-24">
+            <div class="w-full lg:w-2/3 mb-12 lg:mb-0">
+                <p class="font-en_serif text-gold text-sm tracking-[0.3em] uppercase reveal mb-6">Premium Mentorship</p>
+                <h1 class="font-serif text-4xl leading-[1.6] lg:text-6xl lg:leading-[1.4] text-parchment tracking-wide">
+                    <span class="block reveal reveal-delay-1">「AIを学んだのに、</span>
+                    <span class="block reveal reveal-delay-2">まだ1円も稼げていない」——</span>
+                    <span class="block mt-4 lg:mt-8 reveal reveal-delay-3">もし、その知識を</span>
+                    <span class="block text-gold reveal reveal-delay-3">法人に売れる場所があったら？</span>
+                </h1>
+            </div>
+            <div class="w-full lg:w-1/3 flex flex-col items-start lg:items-end text-left lg:text-right">
+                <p class="font-sans font-light text-xs lg:text-sm text-parchment-muted leading-relaxed tracking-widest reveal reveal-delay-4 max-w-xs">
+                    8週間後、あなたは企業の前に立っている。<br>AI講師育成プログラム、0期生募集。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="relative py-32 lg:py-48 px-6 lg:px-32 lg:ml-16 border-t border-gold-hairline">
+        <div class="max-w-5xl mx-auto flex flex-col lg:flex-row gap-24">
+            <div class="hidden lg:block w-1/4 relative">
+                <div class="tategaki font-serif text-3xl leading-loose tracking-[0.2em] text-parchment opacity-90 reveal">
+                    知識が眠っている。<br>起こす場所がある。
+                </div>
+            </div>
+            <div class="w-full lg:w-3/4">
+                <div class="flex items-center gap-6 mb-12 reveal">
+                    <span class="font-en_serif text-gold text-2xl">01</span>
+                    <div class="h-[1px] bg-gold-hairline w-full line-reveal"></div>
+                </div>
+                <h2 class="font-serif text-2xl lg:text-4xl text-parchment leading-relaxed mb-12 reveal reveal-delay-1">
+                    こんな経験、ありませんか？
+                </h2>
+                <div class="space-y-8 font-sans font-light text-sm lg:text-base text-parchment-muted leading-[2.2] tracking-wide max-w-2xl reveal reveal-delay-2">
+                    <p>AIスクールに通った。ChatGPTも毎日使ってる。本も何冊も読んだ。なのに、通帳の数字は1円も変わっていない。</p>
+                    <p>クラウドソーシングで提案してみた。でも実績がないから選ばれない。「AIで副業月5万」の記事を読むたびに、なんで自分だけ？と思う。</p>
+                    <p class="text-parchment font-normal">がんばってないわけじゃない。知識が足りないわけでもない。<br>ただ、学んだことを使って、お金をもらえる「場所」がなかっただけだ。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="relative py-32 lg:py-48 px-6 lg:px-32 lg:ml-16 border-t border-gold-hairline">
+        <div class="max-w-5xl mx-auto">
+            <div class="flex items-center gap-6 mb-12 reveal">
+                <span class="font-en_serif text-gold text-2xl">02</span>
+                <div class="h-[1px] bg-gold-hairline w-full line-reveal"></div>
+            </div>
+            <h2 class="font-serif text-2xl lg:text-4xl text-parchment leading-relaxed mb-12 reveal reveal-delay-1">
+                あなたの知識が<span class="text-gold">「商品」</span>になる場所がある。
+            </h2>
+            <div class="space-y-8 font-sans font-light text-sm lg:text-base text-parchment-muted leading-[2.2] tracking-wide max-w-2xl reveal reveal-delay-2">
+                <p>想像してみてほしい。企業の会議室で、あなたがAI研修の講師として話している。受講者が「これ、すごい」と目を輝かせる。研修が終わって、あなたの口座に報酬が振り込まれる。</p>
+                <p>これは夢物語じゃない。Xenkaiは、IT・小売・サービス業をはじめ50社以上の法人にAI研修を届けている。その研修を現場で担う講師を、このプログラムで育てている。</p>
+                <p class="text-parchment font-normal">あなたが持っているAIの知識には、すでに買い手がいる。</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 lg:py-32 bg-black-surface border-y border-gold-hairline lg:ml-16 px-6 lg:px-32">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-16 lg:gap-0 divide-y lg:divide-y-0 lg:divide-x divide-gold-hairline">
+            <div class="flex flex-col items-center justify-center p-8 lg:p-16 reveal">
+                <div class="font-en_serif text-6xl lg:text-8xl text-gold font-light tracking-tighter mb-4">50<span class="text-4xl">+</span></div>
+                <div class="font-sans text-xs tracking-widest text-parchment-muted uppercase text-center">Corporate<br><span class="text-parchment mt-1 inline-block">Clients</span></div>
+                <p class="font-sans text-xs text-parchment-muted/60 font-light leading-relaxed mt-4 text-center max-w-[200px]">法人取引先。IT・小売・サービス業など業界を問わず、年間を通じてAI研修を受託。</p>
+            </div>
+            <div class="flex flex-col items-center justify-center p-8 lg:p-16 reveal reveal-delay-1">
+                <div class="font-en_serif text-6xl lg:text-8xl text-parchment font-light tracking-tighter mb-4">1,000<span class="text-4xl">+</span></div>
+                <div class="font-sans text-xs tracking-widest text-parchment-muted uppercase text-center">Trainees<br><span class="text-parchment mt-1 inline-block">Cumulative</span></div>
+                <p class="font-sans text-xs text-parchment-muted/60 font-light leading-relaxed mt-4 text-center max-w-[200px]">累計受講者数。現場で使えるAI研修のノウハウを、あなたにも共有します。</p>
+            </div>
+            <div class="flex flex-col items-center justify-center p-8 lg:p-16 reveal reveal-delay-2">
+                <div class="font-en_serif text-5xl lg:text-7xl text-parchment font-light tracking-tighter mb-4">2日<span class="text-gold">→</span>10分</div>
+                <div class="font-sans text-xs tracking-widest text-parchment-muted uppercase text-center">Workflow<br><span class="text-gold mt-1 inline-block">Transformation</span></div>
+                <p class="font-sans text-xs text-parchment-muted/60 font-light leading-relaxed mt-4 text-center max-w-[220px]">ある企業で広報誌作成の時間がここまで短縮。あなたが届ける研修で、こういう変化が起きます。</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-32 lg:py-48 px-6 lg:px-32 lg:ml-16 relative">
+        <div class="max-w-5xl mx-auto">
+            <div class="flex flex-col items-end mb-24 reveal">
+                <p class="font-en_serif text-gold text-sm tracking-[0.4em] uppercase mb-4">The Process</p>
+                <h2 class="font-serif text-3xl text-parchment tracking-wide">あなたの8週間</h2>
+            </div>
+            <div class="relative">
+                <div class="absolute left-[15px] lg:left-[51px] top-4 bottom-4 w-[1px] bg-gold-hairline hidden md:block vertical-line-reveal"></div>
+                <div class="space-y-24 lg:space-y-40">
+                    <div class="relative flex flex-col md:flex-row gap-8 lg:gap-24 group reveal">
+                        <div class="w-12 lg:w-24 shrink-0 flex flex-col items-center z-10 bg-black py-2">
+                            <span class="font-en_serif text-3xl lg:text-5xl text-parchment group-hover:text-gold transition-colors duration-500">Ⅰ</span>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-serif text-2xl lg:text-3xl text-parchment mb-4">自分を知る</h3>
+                            <p class="font-en_serif text-gold text-sm tracking-widest uppercase mb-8">Week 1–4</p>
+                            <p class="font-sans font-light text-sm text-parchment-muted leading-loose">専任コーチとのマンツーマン1on1で、あなたのスキル・経験・使える時間を棚卸し。「あなただからこそ届けられる研修」を一緒に設計する。</p>
+                        </div>
+                    </div>
+                    <div class="relative flex flex-col md:flex-row gap-8 lg:gap-24 group reveal">
+                        <div class="w-12 lg:w-24 shrink-0 flex flex-col items-center z-10 bg-black py-2">
+                            <span class="font-en_serif text-3xl lg:text-5xl text-parchment group-hover:text-gold transition-colors duration-500">Ⅱ</span>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-serif text-2xl lg:text-3xl text-parchment mb-4">現場で試す</h3>
+                            <p class="font-en_serif text-gold text-sm tracking-widest uppercase mb-8">Week 5–6</p>
+                            <p class="font-sans font-light text-sm text-parchment-muted leading-loose">実際の案件環境で、研修をやってみる。最初は緊張する。でも大丈夫。コーチがフィードバックしながら、一緒に磨いていく。</p>
+                        </div>
+                    </div>
+                    <div class="relative flex flex-col md:flex-row gap-8 lg:gap-24 group reveal">
+                        <div class="w-12 lg:w-24 shrink-0 flex flex-col items-center z-10 bg-black py-2">
+                            <span class="font-en_serif text-3xl lg:text-5xl text-parchment group-hover:text-gold transition-colors duration-500">Ⅲ</span>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-serif text-2xl lg:text-3xl text-parchment mb-4">講師デビュー</h3>
+                            <p class="font-en_serif text-gold text-sm tracking-widest uppercase mb-8">Week 7–8〜</p>
+                            <p class="font-sans font-light text-sm text-parchment-muted leading-loose">法人AI研修の講師として、案件を受注。週4〜5時間から。副業でも、本業シフトでも、あなたのペースで。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-32 lg:py-48 px-6 lg:px-32 lg:ml-16 relative overflow-hidden">
+        <div class="absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-gold/5 via-black to-black opacity-50"></div>
+        <div class="max-w-4xl mx-auto relative z-10 flex flex-col items-center text-center">
+            <h2 class="font-serif text-3xl lg:text-4xl text-parchment mb-6 reveal">0期生だけの特別価格。</h2>
+            <p class="font-sans text-sm text-parchment-muted mb-20 max-w-lg leading-loose reveal reveal-delay-1">卒業後、法人研修案件を月1〜2件受注で月10万〜30万円。30万円は1〜3ヶ月で回収できる。これはスクールの受講料ではなく、あなたが法人案件を受注するためのチケットだ。</p>
+            <div class="w-full relative p-[1px] bg-gradient-to-b from-gold/30 to-transparent reveal reveal-delay-2">
+                <div class="bg-black-surface p-12 lg:p-24 flex flex-col items-center">
+                    <p class="font-en_serif text-sm text-gold tracking-widest uppercase mb-4">0期生限定</p>
+                    <div class="flex items-center gap-6 mb-2">
+                        <span class="font-en_serif text-2xl text-parchment-muted line-through opacity-50">¥500,000</span>
+                    </div>
+                    <div class="flex items-baseline gap-2 mb-12">
+                        <span class="font-en_serif text-4xl lg:text-5xl text-parchment">¥</span>
+                        <span class="font-en_serif text-7xl lg:text-9xl text-parchment tracking-tighter">300,000</span>
+                        <span class="font-sans text-xs text-parchment-muted tracking-widest ml-2 uppercase">（税別）</span>
+                    </div>
+                    <div class="w-full max-w-sm border-t border-gold-hairline pt-8 flex flex-col gap-4 text-left font-sans text-xs font-light text-parchment-muted tracking-wide">
+                        <div class="flex items-start gap-3"><i class="ph ph-check text-gold text-lg mt-[-2px]"></i><span>8週間の完全マンツーマンコーチング</span></div>
+                        <div class="flex items-start gap-3"><i class="ph ph-check text-gold text-lg mt-[-2px]"></i><span>修了後、提携50社への法人案件マッチング</span></div>
+                        <div class="flex items-start gap-3"><i class="ph ph-check text-gold text-lg mt-[-2px]"></i><span>週4〜5時間から副業で稼働可能</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-16 max-w-2xl mx-auto space-y-6 reveal reveal-delay-3">
+                <p class="font-sans font-light text-sm text-parchment-muted leading-[2.2] tracking-wide">あなたは、このプログラムの「第1号」になる。まだ完璧じゃないプログラムを、一緒に磨き上げていくパートナーだ。だから、通常価格の50万円は取らない。1期生以降は通常価格に戻ります。</p>
+                <p class="font-sans font-light text-sm text-parchment-muted leading-[2.2] tracking-wide">卒業後、法人研修案件を月1〜2件受注したとする。週4〜5時間の稼働で、月10万〜30万円の報酬。30万円は、1〜3ヶ月で回収できる計算になる。これはスクールの「受講料」じゃない。あなたが法人案件を受注するためのチケットだ。</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 lg:px-32 lg:ml-16">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="font-en_serif text-2xl text-parchment mb-16 tracking-superwide uppercase text-center reveal">FAQ</h2>
+            <div class="space-y-2 reveal reveal-delay-1">
+                <details class="group border-b border-gold-hairline pb-6">
+                    <summary class="flex justify-between items-center font-serif text-lg text-parchment cursor-pointer py-4"><span>AIの知識がほとんどないのですが、参加できますか？</span><span class="transition group-open:rotate-180"><i class="ph ph-caret-down text-gold"></i></span></summary>
+                    <div class="font-sans text-sm text-parchment-muted leading-loose font-light pb-4 pr-12">このプログラムは「AIを学んだ先」のステップです。ChatGPTを日常的に使っているレベルが目安になります。ゼロからの学習は別途ご案内できます。</div>
+                </details>
+                <details class="group border-b border-gold-hairline pb-6">
+                    <summary class="flex justify-between items-center font-serif text-lg text-parchment cursor-pointer py-4"><span>本業があるのですが、両立できますか？</span><span class="transition group-open:rotate-180"><i class="ph ph-caret-down text-gold"></i></span></summary>
+                    <div class="font-sans text-sm text-parchment-muted leading-loose font-light pb-4 pr-12">はい。週1回の1on1（約1時間）と課題の実施（週3〜4時間程度）で進めます。卒業後の案件も週4〜5時間から始められるので、本業との両立を前提に設計しています。</div>
+                </details>
+                <details class="group border-b border-gold-hairline pb-6">
+                    <summary class="flex justify-between items-center font-serif text-lg text-parchment cursor-pointer py-4"><span>卒業後の案件発注は、本当にもらえるんですか？</span><span class="transition group-open:rotate-180"><i class="ph ph-caret-down text-gold"></i></span></summary>
+                    <div class="font-sans text-sm text-parchment-muted leading-loose font-light pb-4 pr-12">Xenkaiは年間を通じて法人AI研修を受託しており、講師を常に必要としています。ただし、8週間の取り組み姿勢とスキル到達度による選考があります。本気で取り組んだ人に、本気で仕事を渡します。</div>
+                </details>
+                <details class="group border-b border-gold-hairline pb-6">
+                    <summary class="flex justify-between items-center font-serif text-lg text-parchment cursor-pointer py-4"><span>0期生って何ですか？</span><span class="transition group-open:rotate-180"><i class="ph ph-caret-down text-gold"></i></span></summary>
+                    <div class="font-sans text-sm text-parchment-muted leading-loose font-light pb-4 pr-12">このプログラムの初回メンバーです。少人数限定で、通常50万円のところ30万円で参加できます。一緒にプログラムを磨き上げるパートナーとして、最も手厚いサポートと優先的な案件紹介を受けられます。</div>
+                </details>
+                <details class="group border-b border-gold-hairline pb-6">
+                    <summary class="flex justify-between items-center font-serif text-lg text-parchment cursor-pointer py-4"><span>他のAIスクールと何が違うんですか？</span><span class="transition group-open:rotate-180"><i class="ph ph-caret-down text-gold"></i></span></summary>
+                    <div class="font-sans text-sm text-parchment-muted leading-loose font-light pb-4 pr-12">最大の違いは「出口」です。スクールは学び方を教えて終わり。このプログラムは、学んだ先に法人案件が待っています。卒業したら終わり、ではなく、卒業してからが本番です。</div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section id="apply" class="py-32 lg:py-48 px-6 lg:px-32 lg:ml-16 bg-black relative border-t border-gold-hairline overflow-hidden">
+        <div class="absolute -right-32 -top-32 w-96 h-96 bg-gold/5 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="max-w-2xl mx-auto text-center reveal">
+            <h2 class="font-serif text-4xl lg:text-6xl text-parchment mb-8">あなたのAIの知識が、<br>法人案件に変わる日。</h2>
+            <p class="font-sans text-sm text-parchment-muted mb-16 leading-loose font-light tracking-widest">0期生は数名限定です。プログラムの詳細・開始時期・応募方法を、いち早くお届けします。まずは優先案内に登録して、詳しい話を聞いてみてください。</p>
+            <form class="flex flex-col items-center w-full relative" onsubmit="event.preventDefault(); this.innerHTML='<p class=\'font-serif text-2xl text-gold py-12\'>ご登録ありがとうございます。</p>';">
+                <div class="w-full relative mb-12">
+                    <input type="email" placeholder="メールアドレスを入力" required class="w-full bg-transparent border-b border-gold-hairline py-4 px-2 font-sans text-lg text-center focus:outline-none focus:border-gold text-parchment placeholder:text-parchment-muted/30 transition-colors duration-300 peer">
+                    <div class="absolute -bottom-[1px] left-1/2 w-0 h-[1px] bg-gold transition-all duration-500 peer-focus:w-full peer-focus:left-0"></div>
+                </div>
+                <button type="submit" class="magnetic-btn border border-gold text-gold font-sans text-sm uppercase tracking-superwide py-6 px-16 group transition-colors duration-300 cursor-pointer">
+                    <span class="relative z-10 flex items-center gap-4">0期生の優先案内を受け取る <i class="ph ph-arrow-right transform group-hover:translate-x-2 transition-transform duration-300"></i></span>
+                </button>
+                <p class="font-sans text-[10px] text-parchment-muted/50 mt-8 tracking-widest">※ 登録は無料です。案内を受け取った後、参加を見送ることもできます。</p>
+            </form>
+        </div>
+    </section>
+
+    <footer class="py-12 border-t border-[#ffffff0a] lg:ml-16 text-center lg:text-left px-6 lg:px-32 flex flex-col lg:flex-row justify-between items-center gap-6">
+        <div class="font-en_serif text-xl tracking-superwide text-parchment-muted uppercase">Xenkai</div>
+        <div class="font-sans text-[10px] text-parchment-muted/50 tracking-widest uppercase">&copy; 2026 Xenkai Inc.</div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+            }, { threshold: 0.15 });
+            document.querySelectorAll('.reveal, .line-reveal, .vertical-line-reveal').forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
